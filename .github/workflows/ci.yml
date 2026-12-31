@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: mis
+          POSTGRES_PASSWORD: mis
+          POSTGRES_DB: sappii
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U mis" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://mis:mis@localhost:5432/sappii
+      SEED_ADMIN_PASSWORD: CiOnlyPassword2026
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Unit tests
+        run: npm test
+      - name: Database migration
+        run: npm run db:migrate
+      - name: Seed data
+        run: npm run db:seed
+      - name: Build web pages
+        run: npm run build
+      - name: Type check
+        continue-on-error: true
+        run: npm run typecheck
