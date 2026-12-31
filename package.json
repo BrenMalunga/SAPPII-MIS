@@ -1,0 +1,35 @@
+{
+  "name": "sappii-mis",
+  "version": "0.1.0",
+  "description": "SAPP II e-Voucher Management Information System",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build-web.mjs",
+    "start": "tsx server/index.ts",
+    "db:migrate": "tsx server/migrate.ts",
+    "db:seed": "tsx server/seed.ts",
+    "setup": "npm run db:migrate && npm run db:seed && npm run build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "tsx --test server/tests/*.test.ts"
+  },
+  "dependencies": {
+    "pg": "^8.13.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-icons": "^5.5.0",
+    "tsx": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.2"
+  }
+}

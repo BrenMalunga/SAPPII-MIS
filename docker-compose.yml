@@ -1,0 +1,17 @@
+# Local PostgreSQL for running the system on your own computer:
+#   docker compose up -d
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mis
+      POSTGRES_PASSWORD: mis
+      POSTGRES_DB: sappii
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
